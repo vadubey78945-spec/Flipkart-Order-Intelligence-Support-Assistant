@@ -1,0 +1,17 @@
+{
+  "t_star_rf": 0.46,
+  "medium_upper": 0.61,
+  "feature_columns": [
+    "product_category",
+    "price_inr",
+    "discount_pct",
+    "payment_method",
+    "customer_tenure_days",
+    "num_previous_orders",
+    "num_previous_returns",
+    "delivery_distance_km",
+    "delivery_days",
+    "is_weekend_order",
+    "rating_given"
+  ]
+}

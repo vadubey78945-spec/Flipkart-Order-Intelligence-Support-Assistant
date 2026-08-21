@@ -1,0 +1,162 @@
+{
+  "rows": 6000,
+  "cols": 13,
+  "overall_return_rate": 0.2275,
+  "pct_missing_rating_given": 13.05,
+  "return_rate_by_category": {
+    "Apparel": 0.2643,
+    "Beauty": 0.2003,
+    "Electronics": 0.1869,
+    "Footwear": 0.2596,
+    "Home": 0.1915
+  },
+  "return_rate_by_payment": {
+    "COD": 0.3075,
+    "Prepaid_Card": 0.1682,
+    "Prepaid_UPI": 0.1692,
+    "Wallet": 0.1785
+  },
+  "missing_rating_by_payment": {
+    "COD": 0.2283,
+    "Prepaid_Card": 0.0631,
+    "Prepaid_UPI": 0.0566,
+    "Wallet": 0.064
+  },
+  "missingness_classification": "MAR (Missing At Random). rating_given's missingness depends on the OBSERVED payment_method column (COD orders are missing at a much higher rate than non-COD orders: {'COD': 0.22830867652938824, 'Prepaid_Card': 0.06314344543582705, 'Prepaid_UPI': 0.05662983425414365, 'Wallet': 0.06397306397306397}), which is exactly the definition of MAR. It is not MCAR because there is a real, measurable dependency on payment_method (if it were MCAR, missingness would be unrelated to any observed column). It is not MNAR because the missingness does not depend on the unobserved rating_given value itself -- only on the observed payment_method.",
+  "dummy": {
+    "accuracy": 0.7725,
+    "f1_returned1": 0.0,
+    "explanation": "The DummyClassifier always predicts the majority class (not-returned). Because ~77% of orders are not returned, it reaches ~77% accuracy while never flagging a single returned order -- recall and F1 for the class we actually care about (returned=1) are 0. High accuracy here is a trap: it rewards ignoring the minority class entirely, which is the opposite of what a return-risk flagging system needs."
+  },
+  "logreg_default": {
+    "accuracy": 0.5917,
+    "f1": 0.3921,
+    "recall": 0.5788,
+    "precision": 0.2964,
+    "roc_auc": 0.6253
+  },
+  "logreg_threshold_sweep_best": {
+    "threshold": 0.44,
+    "precision": 0.2801,
+    "recall": 0.7582,
+    "f1": 0.4091
+  },
+  "logreg_threshold_business_note": "Lowering the threshold below 0.5 catches more true returns (higher recall) at the cost of more false alarms flagged as high-risk (lower precision) -- i.e. more legitimate orders get extra scrutiny/friction. Raising it does the opposite: fewer false alarms but more missed returns slip through un-flagged. The F1-optimal threshold below balances these two costs for this dataset.",
+  "rf_grid": {
+    "best_params": {
+      "clf__max_depth": 6,
+      "clf__n_estimators": 100
+    },
+    "best_cv_roc_auc": 0.6178,
+    "test_roc_auc": 0.6143
+  },
+  "rf_top5_impurity_importance": [
+    {
+      "feature": "payment_method_COD",
+      "importance": 0.1665
+    },
+    {
+      "feature": "price_inr",
+      "importance": 0.1371
+    },
+    {
+      "feature": "customer_tenure_days",
+      "importance": 0.1074
+    },
+    {
+      "feature": "delivery_distance_km",
+      "importance": 0.0972
+    },
+    {
+      "feature": "discount_pct",
+      "importance": 0.089
+    }
+  ],
+  "rf_permutation_importance_for_top5": {
+    "payment_method_COD": 0.095,
+    "price_inr": 0.0098,
+    "customer_tenure_days": -0.0051,
+    "delivery_distance_km": -0.0026,
+    "discount_pct": -0.0031
+  },
+  "importance_comparison_note": "Impurity-based importance can overrate high-cardinality/continuous features (e.g. price_inr, customer_tenure_days) because a tree can always find *some* split point on a continuous variable that reduces impurity by chance, even if that variable carries little real signal. Permutation importance instead measures the actual drop in held-out ROC-AUC when a feature's values are shuffled, so it isn't biased by how many distinct split points a feature offers.",
+  "subgroup_by_category": [
+    {
+      "product_category": "Apparel",
+      "n": 385,
+      "precision": 0.3419,
+      "recall": 0.53
+    },
+    {
+      "product_category": "Beauty",
+      "n": 116,
+      "precision": 0.5,
+      "recall": 0.6129
+    },
+    {
+      "product_category": "Electronics",
+      "n": 261,
+      "precision": 0.2787,
+      "recall": 0.3269
+    },
+    {
+      "product_category": "Footwear",
+      "n": 217,
+      "precision": 0.3333,
+      "recall": 0.5
+    },
+    {
+      "product_category": "Home",
+      "n": 221,
+      "precision": 0.2245,
+      "recall": 0.6471
+    }
+  ],
+  "subgroup_by_payment": [
+    {
+      "payment_method": "COD",
+      "n": 503,
+      "precision": 0.317,
+      "recall": 0.8774
+    },
+    {
+      "payment_method": "Prepaid_Card",
+      "n": 283,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "payment_method": "Prepaid_UPI",
+      "n": 294,
+      "precision": 0.6667,
+      "recall": 0.0417
+    },
+    {
+      "payment_method": "Wallet",
+      "n": 120,
+      "precision": 0.5,
+      "recall": 0.0476
+    }
+  ],
+  "overall_recall": 0.5092,
+  "weakest_subgroup": {
+    "product_category": "Electronics",
+    "n": 261,
+    "precision": 0.2787,
+    "recall": 0.3269
+  },
+  "intervention": "The weakest subgroup is product_category='Electronics' with recall 0.3269 vs overall 0.5092. Concrete intervention: apply a category-specific (lower) decision threshold for this category so the model flags more of its orders as risky, rather than using one global threshold across all categories -- this directly trades a small amount of precision in that category for materially higher recall where the model is currently under-flagging real returns.",
+  "rf_threshold_sweep_best": {
+    "threshold": 0.46,
+    "precision": 0.2938,
+    "recall": 0.6081,
+    "f1": 0.3962
+  },
+  "t_star_rf": 0.46,
+  "bucket_cutpoints": {
+    "low_below": 0.46,
+    "medium_from": 0.46,
+    "medium_below": 0.61,
+    "high_from_or_above": 0.61
+  }
+}
