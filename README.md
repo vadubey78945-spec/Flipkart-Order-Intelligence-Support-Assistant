@@ -24,6 +24,7 @@ Support and catalog teams at e-commerce scale require connected intelligence rat
 - **Visual Catalog Categorisation:** Re-checks item categories from listing images using deep transfer learning to prevent catalog misclassification.
 - **Intelligent Support Agent:** A LangGraph agent running offline deterministic inference (`MOCK_LLM`) that dynamically routes queries between a policy RAG knowledge base and the trained machine learning tools.
 
+```text
                     ┌─────────────────────────┐
                     │      Support Query      │
                     └────────────┬────────────┘
@@ -45,7 +46,6 @@ Support and catalog teams at e-commerce scale require connected intelligence rat
                      │ Response Gen / Guard  │
                      │  (MOCK_LLM Template)  │
                      └───────────────────────┘
-
 ---
 
 ## Repository Structure
