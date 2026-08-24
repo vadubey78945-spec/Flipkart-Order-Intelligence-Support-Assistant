@@ -45,118 +45,118 @@
   "rf_grid": {
     "best_params": {
       "clf__max_depth": 6,
-      "clf__n_estimators": 100
+      "clf__n_estimators": 200
     },
-    "best_cv_roc_auc": 0.6178,
-    "test_roc_auc": 0.6143
+    "best_cv_roc_auc": 0.6192,
+    "test_roc_auc": 0.6203
   },
   "rf_top5_impurity_importance": [
     {
       "feature": "payment_method_COD",
-      "importance": 0.1665
+      "importance": 0.1788
     },
     {
       "feature": "price_inr",
-      "importance": 0.1371
-    },
-    {
-      "feature": "customer_tenure_days",
-      "importance": 0.1074
+      "importance": 0.1323
     },
     {
       "feature": "delivery_distance_km",
-      "importance": 0.0972
+      "importance": 0.0957
     },
     {
-      "feature": "discount_pct",
-      "importance": 0.089
+      "feature": "customer_tenure_days",
+      "importance": 0.09
+    },
+    {
+      "feature": "delivery_days",
+      "importance": 0.0884
     }
   ],
   "rf_permutation_importance_for_top5": {
-    "payment_method_COD": 0.095,
-    "price_inr": 0.0098,
-    "customer_tenure_days": -0.0051,
-    "delivery_distance_km": -0.0026,
-    "discount_pct": -0.0031
+    "payment_method_COD": 0.0956,
+    "price_inr": 0.0118,
+    "delivery_distance_km": 0.0003,
+    "customer_tenure_days": -0.0057,
+    "delivery_days": 0.0029
   },
   "importance_comparison_note": "Impurity-based importance can overrate high-cardinality/continuous features (e.g. price_inr, customer_tenure_days) because a tree can always find *some* split point on a continuous variable that reduces impurity by chance, even if that variable carries little real signal. Permutation importance instead measures the actual drop in held-out ROC-AUC when a feature's values are shuffled, so it isn't biased by how many distinct split points a feature offers.",
   "subgroup_by_category": [
     {
       "product_category": "Apparel",
       "n": 385,
-      "precision": 0.3419,
-      "recall": 0.53
+      "precision": 0.3171,
+      "recall": 0.52
     },
     {
       "product_category": "Beauty",
       "n": 116,
-      "precision": 0.5,
+      "precision": 0.475,
       "recall": 0.6129
     },
     {
       "product_category": "Electronics",
       "n": 261,
-      "precision": 0.2787,
-      "recall": 0.3269
+      "precision": 0.3286,
+      "recall": 0.4423
     },
     {
       "product_category": "Footwear",
       "n": 217,
-      "precision": 0.3333,
-      "recall": 0.5
+      "precision": 0.3626,
+      "recall": 0.5893
     },
     {
       "product_category": "Home",
       "n": 221,
-      "precision": 0.2245,
-      "recall": 0.6471
+      "precision": 0.2347,
+      "recall": 0.6765
     }
   ],
   "subgroup_by_payment": [
     {
       "payment_method": "COD",
       "n": 503,
-      "precision": 0.317,
-      "recall": 0.8774
+      "precision": 0.3273,
+      "recall": 0.9355
     },
     {
       "payment_method": "Prepaid_Card",
       "n": 283,
-      "precision": 0.0,
-      "recall": 0.0
+      "precision": 0.2,
+      "recall": 0.0204
     },
     {
       "payment_method": "Prepaid_UPI",
       "n": 294,
-      "precision": 0.6667,
+      "precision": 0.3333,
       "recall": 0.0417
     },
     {
       "payment_method": "Wallet",
       "n": 120,
-      "precision": 0.5,
-      "recall": 0.0476
+      "precision": 0.2222,
+      "recall": 0.0952
     }
   ],
-  "overall_recall": 0.5092,
+  "overall_recall": 0.5495,
   "weakest_subgroup": {
     "product_category": "Electronics",
     "n": 261,
-    "precision": 0.2787,
-    "recall": 0.3269
+    "precision": 0.3286,
+    "recall": 0.4423
   },
-  "intervention": "The weakest subgroup is product_category='Electronics' with recall 0.3269 vs overall 0.5092. Concrete intervention: apply a category-specific (lower) decision threshold for this category so the model flags more of its orders as risky, rather than using one global threshold across all categories -- this directly trades a small amount of precision in that category for materially higher recall where the model is currently under-flagging real returns.",
+  "intervention": "The weakest subgroup is product_category='Electronics' with recall 0.4423 vs overall 0.5495. Concrete intervention: apply a category-specific (lower) decision threshold for this category so the model flags more of its orders as risky, rather than using one global threshold across all categories -- this directly trades a small amount of precision in that category for materially higher recall where the model is currently under-flagging real returns.",
   "rf_threshold_sweep_best": {
-    "threshold": 0.46,
-    "precision": 0.2938,
-    "recall": 0.6081,
-    "f1": 0.3962
+    "threshold": 0.5,
+    "precision": 0.324,
+    "recall": 0.5495,
+    "f1": 0.4076
   },
-  "t_star_rf": 0.46,
+  "t_star_rf": 0.5,
   "bucket_cutpoints": {
-    "low_below": 0.46,
-    "medium_from": 0.46,
-    "medium_below": 0.61,
-    "high_from_or_above": 0.61
+    "low_below": 0.5,
+    "medium_from": 0.5,
+    "medium_below": 0.65,
+    "high_from_or_above": 0.65
   }
 }

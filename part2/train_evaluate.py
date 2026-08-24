@@ -65,12 +65,12 @@ print(report)
 
 def build_loader(base_dataset, indices, batch_size=64, shuffle=False):
     subset = torch.utils.data.Subset(base_dataset, indices)
-    return DataLoader(subset, batch_size=batch_size, shuffle=shuffle, num_workers=2)
+    return DataLoader(subset, batch_size=batch_size, shuffle=shuffle, num_workers=0)
 
 
 train_loader = build_loader(train_full, train_idx, shuffle=True)
 val_loader = build_loader(train_full, val_idx)
-test_loader = DataLoader(test_set, batch_size=64, shuffle=False, num_workers=2)
+test_loader = DataLoader(test_set, batch_size=64, shuffle=False, num_workers=0)
 
 # ---------------------------------------------------------------- model: frozen ResNet-18 + head
 backbone = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)

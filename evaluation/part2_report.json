@@ -1,0 +1,51 @@
+{
+  "train_size": 55000,
+  "val_size": 5000,
+  "test_size": 10000,
+  "input_size": 224,
+  "channels": "grayscale replicated to 3 channels",
+  "normalization": "ImageNet mean/std (backbone was pretrained on ImageNet)",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 128,
+  "epochs": 10,
+  "frozen_feature_extraction_val_acc": 0.8999999761581421,
+  "fine_tuning_required": false,
+  "final_test_accuracy": 0.8895,
+  "per_class_precision": {
+    "T-shirt/top": 0.8424,
+    "Trouser": 0.9771,
+    "Pullover": 0.8098,
+    "Dress": 0.8663,
+    "Coat": 0.8317,
+    "Sandal": 0.96,
+    "Shirt": 0.7269,
+    "Sneaker": 0.9334,
+    "Bag": 0.9695,
+    "Ankle boot": 0.9673
+  },
+  "per_class_recall": {
+    "T-shirt/top": 0.834,
+    "Trouser": 0.98,
+    "Pullover": 0.894,
+    "Dress": 0.894,
+    "Coat": 0.786,
+    "Sandal": 0.96,
+    "Shirt": 0.66,
+    "Sneaker": 0.953,
+    "Bag": 0.987,
+    "Ankle boot": 0.947
+  },
+  "top_confusion_pairs": [
+    {
+      "true": "Shirt",
+      "predicted": "T-shirt/top",
+      "count": 125
+    },
+    {
+      "true": "Shirt",
+      "predicted": "Coat",
+      "count": 87
+    }
+  ]
+}

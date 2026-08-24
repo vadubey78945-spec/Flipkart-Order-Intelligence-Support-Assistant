@@ -1,0 +1,8 @@
+--- Ungrounded query ---
+user: What is Flipkart's stock price target for next quarter?
+intent: policy
+response: {
+  "answer": "According to our Apparel Return Window policy: Apparel items purchased on Flipkart can be returned within 14 days of delivery.",
+  "source": "policy_kb",
+  "confidence": 0.3652
+}

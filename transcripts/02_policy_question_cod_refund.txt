@@ -1,0 +1,8 @@
+--- Policy Q2 ---
+user: When will I get my refund if I paid cash on delivery?
+intent: policy
+response: {
+  "answer": "According to our Cash on Delivery Refund Timeline policy: For Cash on Delivery orders, refunds are issued as a bank transfer to the account provided by the customer.",
+  "source": "policy_kb",
+  "confidence": 0.6834
+}

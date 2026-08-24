@@ -1,0 +1,89 @@
+{
+  "per_query": [
+    {
+      "query": "How long do I have to return a shirt I bought?",
+      "relevant_docs": [
+        "doc_apparel_returns"
+      ],
+      "retrieved_docs_deduped": [
+        "doc_apparel_returns",
+        "doc_damaged_wrong_item",
+        "doc_home_returns"
+      ],
+      "hits": [
+        "doc_apparel_returns"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "arithmetic": "1 hits / 3 retrieved docs = P@3=0.3333; 1 hits / 1 relevant docs = R@3=1.0000"
+    },
+    {
+      "query": "When will I get my refund if I paid cash on delivery?",
+      "relevant_docs": [
+        "doc_cod_refunds"
+      ],
+      "retrieved_docs_deduped": [
+        "doc_cod_refunds",
+        "doc_apparel_returns",
+        "doc_prepaid_refunds"
+      ],
+      "hits": [
+        "doc_cod_refunds"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "arithmetic": "1 hits / 3 retrieved docs = P@3=0.3333; 1 hits / 1 relevant docs = R@3=1.0000"
+    },
+    {
+      "query": "Can I return an opened bottle of shampoo?",
+      "relevant_docs": [
+        "doc_beauty_returns"
+      ],
+      "retrieved_docs_deduped": [
+        "doc_beauty_returns",
+        "doc_category_specific_rules"
+      ],
+      "hits": [
+        "doc_beauty_returns"
+      ],
+      "precision_at_3": 0.5,
+      "recall_at_3": 1.0,
+      "arithmetic": "1 hits / 2 retrieved docs = P@3=0.5000; 1 hits / 1 relevant docs = R@3=1.0000"
+    },
+    {
+      "query": "My order arrived broken, what do I do?",
+      "relevant_docs": [
+        "doc_damaged_wrong_item"
+      ],
+      "retrieved_docs_deduped": [
+        "doc_damaged_wrong_item",
+        "doc_home_returns",
+        "doc_beauty_returns"
+      ],
+      "hits": [
+        "doc_damaged_wrong_item"
+      ],
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "arithmetic": "1 hits / 3 retrieved docs = P@3=0.3333; 1 hits / 1 relevant docs = R@3=1.0000"
+    },
+    {
+      "query": "How fast does delivery usually take?",
+      "relevant_docs": [
+        "doc_delivery_sla"
+      ],
+      "retrieved_docs_deduped": [
+        "doc_delivery_sla",
+        "doc_home_returns"
+      ],
+      "hits": [
+        "doc_delivery_sla"
+      ],
+      "precision_at_3": 0.5,
+      "recall_at_3": 1.0,
+      "arithmetic": "1 hits / 2 retrieved docs = P@3=0.5000; 1 hits / 1 relevant docs = R@3=1.0000"
+    }
+  ],
+  "avg_precision_at_3": 0.4,
+  "avg_recall_at_3": 1.0
+}

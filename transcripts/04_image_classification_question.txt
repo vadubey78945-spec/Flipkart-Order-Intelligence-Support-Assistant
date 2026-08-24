@@ -1,0 +1,8 @@
+--- Image Q ---
+user: What category is this product?
+intent: image
+response: {
+  "answer": "This looks like a Shirt (confidence 0.7757).",
+  "source": "image_classifier_tool",
+  "confidence": 0.7757
+}

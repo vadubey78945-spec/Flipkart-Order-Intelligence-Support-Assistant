@@ -1,0 +1,8 @@
+--- Return-risk Q ---
+user: What is the return risk for order 125?
+intent: return_risk
+response: {
+  "answer": "This order has an estimated return probability of 0.6073 and falls in the Medium risk bucket. Bucket boundaries are anchored to the Random Forest's own F1-maximizing threshold t*_rf=0.5: Low < 0.5, Medium in [0.5, 0.65), High >= 0.65.",
+  "source": "return_risk_tool",
+  "confidence": 0.6073
+}

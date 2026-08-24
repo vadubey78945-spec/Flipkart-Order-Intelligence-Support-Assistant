@@ -1,3 +1,4 @@
+capstone/
 venv/
 __pycache__/
 *.pyc

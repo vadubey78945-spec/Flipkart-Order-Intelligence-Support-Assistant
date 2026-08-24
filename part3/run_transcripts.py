@@ -52,7 +52,7 @@ s3 = run_turn("What is the return risk for order 125?", index=index, order_featu
 save("03_return_risk_question", dump_turn("Return-risk Q", s3))
 
 # 4: product-category question via the real Part 2 model + real PNG
-image_path = "data/sample_images/00_tshirt.png"  # produced by part2/train_evaluate.py
+image_path = "data/sample_images/04_shirt.png"  # produced by part2/train_evaluate.py
 s4 = run_turn("What category is this product?", index=index, image_path=image_path)
 save("04_image_classification_question", dump_turn("Image Q", s4))
 
